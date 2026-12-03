@@ -1342,6 +1342,7 @@ async function createBotSocket(authDir) {
                 console.log('⚠️ Número inválido! Use um número válido com código de país (ex: 551199999999).');
                 process.exit(1);
             }
+            await new Promise(resolve => setTimeout(resolve, 5000));
             const rawCode = await NazunaSock.requestPairingCode(phoneNumber);
             const formattedCode = rawCode?.match(/.{1,4}/g)?.join('-') || rawCode;
             console.log(`🔑 Código de pareamento: ${formattedCode}`);
