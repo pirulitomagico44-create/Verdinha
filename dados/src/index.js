@@ -25933,7 +25933,7 @@ ${prefix}togglecmdvip premium_ia off`);
             info.message?.viewOnceMessage?.message?.videoMessage;
 
           if (!videoMsg) return reply(`Responda a um vídeo curto com áudio usando ${prefix}som.`);
-          if (videoMsg.seconds > 7) return reply('O vídeo precisa ter até 7 segundos.');
+          if (videoMsg.seconds > 37) return reply('O vídeo precisa ter até 37 segundos.');
 
           const videoBuffer = await getFileBuffer(videoMsg, 'video');
           somTempPath = path.join(process.cwd(), `verdinha-som-${Date.now()}.mp4`);
@@ -25945,7 +25945,7 @@ ${prefix}togglecmdvip premium_ia off`);
           await sendSoundSticker(nazu, from, {
             filePath: somTempPath,
             useVideoAudio: true,
-            maxDurationSec: 7,
+            maxDurationSec: 37,
             packName: nomebot,
             publisher: pushname,
             emojis: ['🔊'],
