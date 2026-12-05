@@ -25922,6 +25922,47 @@ ${prefix}togglecmdvip premium_ia off`);
           await reply("❌ Ocorreu um erro ao criar o sticker animado. Tente novamente em alguns minutos.");
         }
         break;
+      case 'som': {
+        let somTempPath;
+        try {
+          const quoted = info.message?.extendedTextMessage?.contextInfo?.quotedMessage;
+          const videoMsg = quoted?.videoMessage || info.message?.videoMessage ||
+            quoted?.viewOnceMessageV2?.message?.videoMessage ||
+            info.message?.viewOnceMessageV2?.message?.videoMessage ||
+            quoted?.viewOnceMessage?.message?.videoMessage ||
+            info.message?.viewOnceMessage?.message?.videoMessage;
+
+          if (!videoMsg) return reply(`Responda a um vídeo curto com áudio usando ${prefix}som.`);
+          if (videoMsg.seconds > 7) return reply('O vídeo precisa ter até 7 segundos.');
+
+          const videoBuffer = await getFileBuffer(videoMsg, 'video');
+          somTempPath = path.join(process.cwd(), `verdinha-som-${Date.now()}.mp4`);
+          await fs.promises.writeFile(somTempPath, videoBuffer);
+
+          const { sendSoundSticker } = await import('wa-sound-sticker');
+          const baileysModule = await import('baileys');
+
+          await sendSoundSticker(nazu, from, {
+            filePath: somTempPath,
+            useVideoAudio: true,
+            maxDurationSec: 7,
+            packName: nomebot,
+            publisher: pushname,
+            emojis: ['🔊'],
+            baileys: baileysModule,
+            quoted: info
+          });
+
+          await reply('🔊 Figurinha com áudio enviada!');
+        } catch (e) {
+          console.error('Erro no comando som:', e);
+          await reply('Não consegui criar a figurinha. Confira se o vídeo tem áudio e tente novamente.');
+        } finally {
+          if (somTempPath) await fs.promises.unlink(somTempPath).catch(() => {});
+        }
+        break;
+      }
+
       case 'st':
       case 'stk':
       case 'sticker':
